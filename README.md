@@ -20,8 +20,6 @@ Browse events · Register in a minute · Count down to the fest
 
 <br>
 
-<img src="screenshots/home-desktop.png" alt="Utsav 2027 homepage on desktop" width="92%">
-
 </div>
 
 ---
@@ -64,15 +62,15 @@ Everything is written in plain **HTML5, CSS3 and vanilla JavaScript**, with no f
 
 ## 📸 Screenshots
 
-### Homepage (desktop)
-<img src="screenshots/home-desktop.png" alt="Homepage with live countdown" width="100%">
+### 1. Homepage (desktop)
+<img src="home.png" alt="Homepage with live countdown" width="100%">
 
-### Event listings with filters (desktop)
-<img src="screenshots/events-desktop.png" alt="Event cards with category filters and search" width="100%">
+### 2. Event listings with filters (desktop)
+<img src="events.png" alt="Event cards with category filters and search" width="100%">
 
-### Mobile view
+### 3. Mobile view
 <div align="center">
-<img src="screenshots/mobile-view.jpeg" alt="Mobile homepage with menu button" width="300">
+<img src="mobile.jpeg" alt="Mobile homepage with menu button" width="300">
 </div>
 
 ---
@@ -193,14 +191,13 @@ A deep purple theme with glowing gradients, built from CSS variables so the whol
 
 ```
 college-event-portal/
-├── index.html          # page structure and content sections
-├── style.css           # theme, layout and responsive rules
-├── script.js           # event data, rendering, validation, countdown
-├── screenshots/        # images used in this README
-│   ├── home-desktop.png
-│   ├── events-desktop.png
-│   └── mobile-view.jpeg
-└── README.md           # project documentation
+├── index.html      # page structure and content sections
+├── style.css       # theme, layout and responsive rules
+├── script.js       # event data, rendering, validation, countdown
+├── home.png        # screenshot: homepage (desktop)
+├── events.png      # screenshot: event listings (desktop)
+├── mobile.jpeg     # screenshot: mobile view
+└── README.md       # project documentation
 ```
 
 ---
