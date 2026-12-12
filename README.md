@@ -1,67 +1,114 @@
-# Utsav 2027 – Responsive College Event Portal
+# 🎉 Utsav 2027 – Responsive College Event Portal
 
-Milestone Project 1 (HTML5, CSS3, JavaScript Fundamentals)
+A responsive, dark purple event management website for a college festival. Visitors can check announcements, browse and filter events, register for events, view a photo gallery and contact the organisers. It is built with plain **HTML5, CSS3 and JavaScript**, with no frameworks or libraries.
 
-A responsive event management portal for a college festival. Visitors can read announcements, browse and filter events, register for an event, view a photo gallery and contact the organisers.
+> **Milestone Project 1** – GUVI | HCL
 
-**Live website:** _add your GitHub Pages / Netlify link here_
-**Repository:** _add your GitHub repo link here_
+🔗 **Live website:** https://ankitakumari13.github.io/college-event-portal/
+📁 **Repository:** https://github.com/Ankitakumari13/college-event-portal
 
-## Features
+---
 
-| Page / section | What it does |
+## 📸 Screenshots
+
+_Add screenshots of your live site here. Upload the images to the repo, then link them like this:_
+
+```md
+![Homepage](screenshots/home.png)
+![Events](screenshots/events.png)
+![Mobile view](screenshots/mobile.png)
+```
+
+---
+
+## ✨ Features
+
+| Section | What it does |
 | --- | --- |
-| Homepage | Festival title, live countdown, rotating announcements, live stats |
-| Event listings | 9 events with category filters, search, seats-left counter and a schedule table |
-| Event registration form | Validates name, email, mobile, roll number, year, event and consent; blocks duplicates and full events; shows a confirmation code |
-| Event gallery | Tile grid that opens each item in a popup (`<dialog>`) |
-| Contact page | Validated message form and venue details |
-| Mobile-friendly design | Fluid grid, hamburger menu below 760px, dark purple theme, keyboard focus styles, reduced-motion support |
+| **Homepage** | Festival title, live countdown to the start date, rotating announcements bar and live statistics (events, seats left, registrations) |
+| **Event listings** | 9 events as cards, with category filters (Technical, Cultural, Sports), a search box and a seats-left counter |
+| **Festival schedule** | A table of all events sorted by day and time |
+| **Event registration form** | Validated form with a confirmation code on success. Blocks duplicate registrations and full events |
+| **Event gallery** | Grid of highlight tiles that open in a popup window |
+| **Contact page** | Validated message form and venue details |
+| **Mobile-friendly design** | Fluid layout, hamburger menu on small screens and readable text at every size |
 
-## Tech stack
+## 🧰 Tech stack
 
-- **HTML5:** semantic tags (`header`, `nav`, `main`, `section`, `footer`, `dialog`), form inputs and ARIA labels
-- **CSS3:** custom properties, grid, flexbox, media queries, gradients and glow effects
-- **JavaScript (vanilla):** DOM manipulation, event handling, form validation, `localStorage`, `IntersectionObserver`
+- **HTML5:** semantic elements (`header`, `nav`, `main`, `section`, `footer`, `dialog`), form inputs, ARIA labels
+- **CSS3:** custom properties (variables), Grid, Flexbox, media queries, gradients, blur and glow effects, hover and focus states
+- **JavaScript (vanilla):** DOM manipulation, event handling, form validation, `localStorage`, `IntersectionObserver`, timers
 
-## Project structure
+## 📂 Project structure
 
 ```
 college-event-portal/
-├── index.html   # page structure
-├── style.css    # all styling and responsive rules
-├── script.js    # events data, rendering, validation, countdown
-└── README.md
+├── index.html    # page structure and content sections
+├── style.css     # theme, layout and responsive rules
+├── script.js     # event data, rendering, validation, countdown
+└── README.md     # project documentation
 ```
 
-## Run locally
+## 🚀 Run it locally
 
-1. Download or clone the repository.
-2. Open `index.html` in any modern browser. No build step or install is needed.
+1. Download or clone the repository:
+   ```bash
+   git clone https://github.com/Ankitakumari13/college-event-portal.git
+   ```
+2. Open the folder and double-click `index.html`. It opens in your browser.
 
-## Deploy (GitHub Pages)
+No installation or build step is needed.
 
-1. Push the files to a GitHub repository.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. After a minute, the site is live at `https://<your-username>.github.io/<repo-name>/`.
+## ⚙️ How it works
 
-## How it works
+- **Events data:** all events are stored in an array in `script.js`. The event cards, the schedule table and the registration drop-down are created from this one array using DOM methods.
+- **Filtering and search:** the category buttons and search box re-render the cards instantly.
+- **Registration:** after a valid submission, the details are saved in the browser's `localStorage`. Seats left update and stay saved on the same device. There is no server, so registrations are not shared between visitors.
+- **Countdown:** a timer updates every second until the festival starts on 19 February 2027.
+- **Announcements:** the notice bar at the top rotates through messages every 5 seconds.
 
-- Events live in an array in `script.js`. Cards, the schedule table and the registration drop-down are all built from it with DOM methods.
-- Registrations are saved in the browser's `localStorage`, so seat counts update and persist on the same device. There is no server, so registrations are not shared between visitors.
-- All form fields are checked in JavaScript, and each error message appears under its field.
+## ✅ Form validation rules
 
-## Skills demonstrated
+**Registration form**
 
-HTML5, CSS3, responsive design, JavaScript DOM manipulation.
+| Field | Rule |
+| --- | --- |
+| Full name | At least 3 characters |
+| College email | Valid email format |
+| Mobile number | 10 digits, starting with 6, 7, 8 or 9 |
+| Roll number | At least 4 characters |
+| Year of study | Must be selected |
+| Event | Must be selected and not full |
+| ID card tick box | Must be ticked |
 
-## Possible improvements
+**Contact form:** name (2+ characters), valid email, and a message of at least 10 characters.
 
-- Connect the forms to a backend or a service such as Formspree or Firebase
+## 📱 Responsive design
+
+- Event cards, gallery and form fields use CSS Grid with `auto-fit`, so they reflow from 1 column on phones to several columns on desktops.
+- Below **760px** the navigation turns into a menu button.
+- Wide tables scroll sideways inside their own box, so the page itself never scrolls sideways.
+- Animations respect the user's reduced-motion setting.
+
+## 🌐 Deployment
+
+The site is hosted with **GitHub Pages** from the `main` branch (root folder).
+
+## 🎯 Skills demonstrated
+
+- HTML5
+- CSS3
+- Responsive design
+- JavaScript DOM manipulation
+
+## 🔮 Future improvements
+
+- Connect the forms to a backend or a service such as Firebase or Formspree
 - Replace the gallery tiles with real festival photos
-- Add an admin view to see registrations by event
+- Add an admin page to see registrations for each event
+- Send a confirmation email after registration
 
-## Author
+## 👩‍💻 Author
 
-Ankita Kumari
+**Ankita Kumari**
+GitHub: [@Ankitakumari13](https://github.com/Ankitakumari13)
