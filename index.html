@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#120a24">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utsav 2027 – College Event Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home">Utsav<span>2027</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="notice" aria-live="polite">
+  <div class="wrap"><b>Announcement</b><span id="noticeText"></span></div>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1><small>The annual college festival</small>Utsav<br>2027</h1>
+    <p>Three days of coding contests, music, dance, art and food. Pick your events, register in a minute and show up.</p>
+    <div class="cd" id="countdown" aria-label="Time until the festival starts"></div>
+    <div class="row">
+      <a class="btn" href="#register">Register now</a>
+      <a class="btn alt" href="#events">Browse events</a>
+    </div>
+    <div class="stats">
+      <div><strong id="statEvents">0</strong>events</div>
+      <div><strong>3</strong>days</div>
+      <div><strong id="statSeats">0</strong>seats left</div>
+      <div><strong id="statReg">0</strong>registered here</div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <h2>Event listings</h2>
+    <p class="lead">Filter by type or search by name. Seats update as people register.</p>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <input type="search" id="search" placeholder="Search events" aria-label="Search events">
+    </div>
+    <div class="grid" id="eventGrid"></div>
+
+    <h3 style="margin:3rem 0 1rem;font-size:1.6rem">Festival schedule</h3>
+    <div class="sched">
+      <table>
+        <thead><tr><th>Day</th><th>Time</th><th>Event</th><th>Venue</th></tr></thead>
+        <tbody id="schedBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="register" style="background:var(--card);border-block:1px solid var(--edge)">
+  <div class="wrap two">
+    <div>
+      <h2>Event registration</h2>
+      <p class="lead">One form per event. You will see a confirmation code on the screen.</p>
+      <form class="panel" id="regForm" novalidate>
+        <div class="fields">
+          <div class="f"><label for="rName">Full name</label><input id="rName" autocomplete="name"><p class="err" data-for="rName"></p></div>
+          <div class="f"><label for="rEmail">College email</label><input id="rEmail" type="email" autocomplete="email"><p class="err" data-for="rEmail"></p></div>
+          <div class="f"><label for="rPhone">Mobile number</label><input id="rPhone" type="tel" inputmode="numeric" placeholder="10 digits" autocomplete="tel"><p class="err" data-for="rPhone"></p></div>
+          <div class="f"><label for="rRoll">Roll number</label><input id="rRoll"><p class="err" data-for="rRoll"></p></div>
+          <div class="f"><label for="rYear">Year of study</label>
+            <select id="rYear"><option value="">Choose year</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select><p class="err" data-for="rYear"></p></div>
+          <div class="f"><label for="rEvent">Event</label><select id="rEvent"></select><p class="err" data-for="rEvent"></p></div>
+          <div class="f full"><label><input type="checkbox" id="rAgree" style="width:auto;margin-right:.5rem">I will carry my college ID card to the venue.</label><p class="err" data-for="rAgree"></p></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:1rem">Register for event</button>
+        <div class="ok hidden" id="regOk" role="status"></div>
+      </form>
+    </div>
+    <aside>
+      <h3 style="font-size:1.5rem;margin-bottom:.75rem">Registered on this device</h3>
+      <ul class="reglist" id="regList"></ul>
+      <button class="btn alt hidden" id="clearReg" style="margin-top:1rem;padding:.4rem .9rem;font-size:.9rem">Clear list</button>
+    </aside>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>Event gallery</h2>
+    <p class="lead">Highlights from last year. Select a tile to open it.</p>
+    <div class="gal" id="galGrid"></div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--card);border-top:1px solid var(--edge)">
+  <div class="wrap two">
+    <div>
+      <h2>Contact the organisers</h2>
+      <p class="lead">Questions about a venue, a team entry or sponsorship? Send us a note.</p>
+      <form class="panel" id="contactForm" novalidate>
+        <div class="fields">
+          <div class="f"><label for="cName">Your name</label><input id="cName"><p class="err" data-for="cName"></p></div>
+          <div class="f"><label for="cEmail">Email</label><input id="cEmail" type="email"><p class="err" data-for="cEmail"></p></div>
+          <div class="f full"><label for="cMsg">Message</label><textarea id="cMsg" rows="5"></textarea><p class="err" data-for="cMsg"></p></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:1rem">Send message</button>
+        <div class="ok hidden" id="cOk" role="status"></div>
+      </form>
+    </div>
+    <aside class="panel">
+      <h3 style="font-size:1.4rem;margin-bottom:.75rem">Find us</h3>
+      <p style="margin:.3rem 0"><b>Venue:</b> Main Auditorium and Central Lawns</p>
+      <p style="margin:.3rem 0"><b>Email:</b> utsav@college.example</p>
+      <p style="margin:.3rem 0"><b>Helpdesk:</b> Admin block, ground floor</p>
+      <p style="margin:.3rem 0"><b>Hours:</b> 10:00 am to 5:00 pm on festival days</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Utsav 2027 – College Event Portal. Built with HTML5, CSS3 and JavaScript.</div></footer>
+
+<dialog id="lightbox" aria-label="Gallery photo">
+  <div class="big" id="lbBig"></div>
+  <div class="cap"><span id="lbCap"></span><button class="btn alt" id="lbClose" style="padding:.35rem .9rem">Close</button></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
